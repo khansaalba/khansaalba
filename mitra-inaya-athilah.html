@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koperasi Mitra Inaya Athilah — Pembiayaan Syariah</title>
+<meta name="description" content="Koperasi Mitra Inaya Athilah — pembiayaan syariah untuk HP, laptop, motor, bahan bangunan, kendaraan operasional, dan modal usaha. Syariah sesuai syari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-950:#3E0C1F;
+    --maroon-900:#6E1030;
+    --maroon-800:#7F1739;
+    --maroon-700:#93214C;
+    --rose-500:#DD6A8C;
+    --rose-400:#E68AA6;
+    --rose-300:#F0AFC4;
+    --pink-100:#FBE3EA;
+    --pink-150:#F7D6E1;
+    --pink-50:#FFF7F9;
+    --cream:#FFFDFC;
+    --gold-400:#C79A56;
+    --gold-300:#DCB876;
+    --ink-900:#3A1420;
+    --ink-700:#5A2A38;
+    --ink-600:#7A4C58;
+    --line:#EFCBD8;
+    --font-display:'Fraunces', serif;
+    --font-body:'Plus Jakarta Sans', sans-serif;
+    --shadow-soft: 0 20px 40px -20px rgba(110,16,48,0.25);
+    --shadow-card: 0 10px 30px -12px rgba(110,16,48,0.18);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink-900);
+    background:var(--pink-100);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  h1,h2,h3,h4{font-family:var(--font-display); margin:0; color:var(--maroon-900); font-weight:600;}
+  p{margin:0; line-height:1.65;}
+
+  .container{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  section{position:relative;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal-delay-1.in-view{transition-delay:.08s;}
+  .reveal-delay-2.in-view{transition-delay:.16s;}
+  .reveal-delay-3.in-view{transition-delay:.24s;}
+  .reveal-delay-4.in-view{transition-delay:.32s;}
+  .reveal-delay-5.in-view{transition-delay:.4s;}
+
+  /* ---------- decorative rose motif ---------- */
+  .rose-motif{color:var(--maroon-900); opacity:.14;}
+  .rose-motif.faint{opacity:.08;}
+
+  /* ================= HEADER ================= */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,227,234,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-mark{width:46px; height:52px; flex:none;}
+  .brand-text{line-height:1.15;}
+  .brand-text .kop{
+    font-family:var(--font-body); font-weight:700; font-size:11px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--rose-500);
+    display:block; margin-bottom:2px;
+  }
+  .brand-text .name{
+    font-family:var(--font-display); font-weight:700; font-size:20px;
+    color:var(--maroon-900); display:block;
+  }
+  .brand-text .tag{
+    font-family:var(--font-display); font-style:italic; font-weight:500;
+    font-size:12.5px; color:var(--ink-600); display:block; margin-top:1px;
+  }
+
+  nav.main-links{display:flex; align-items:center; gap:36px;}
+  nav.main-links a{
+    font-size:14.5px; font-weight:600; color:var(--ink-700);
+    position:relative; padding:4px 0;
+  }
+  nav.main-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+    background:var(--rose-500); transition:width .25s ease;
+  }
+  nav.main-links a:hover::after{width:100%;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-body); font-weight:700; font-size:14.5px;
+    padding:13px 26px; border-radius:999px; border:1.5px solid transparent;
+    cursor:pointer; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:focus-visible{outline:3px solid var(--gold-400); outline-offset:2px;}
+  .btn-primary{
+    background:var(--maroon-900); color:var(--pink-50);
+    box-shadow:0 12px 24px -10px rgba(110,16,48,0.55);
+  }
+  .btn-primary:hover{background:var(--maroon-800); box-shadow:0 16px 30px -10px rgba(110,16,48,0.6);}
+  .btn-ghost{
+    background:transparent; color:var(--maroon-900); border-color:var(--maroon-900);
+  }
+  .btn-ghost:hover{background:var(--maroon-900); color:var(--pink-50);}
+  .btn-sm{padding:10px 20px; font-size:13.5px;}
+
+  .burger{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .burger span{display:block; width:24px; height:2px; background:var(--maroon-900); margin:5px 0; border-radius:2px; transition:.25s;}
+
+  .mobile-panel{
+    display:none; position:fixed; inset:0; z-index:60;
+    background:var(--pink-100); padding:24px 28px; flex-direction:column;
+  }
+  .mobile-panel.open{display:flex;}
+  .mobile-panel .top{display:flex; justify-content:space-between; align-items:center;}
+  .mobile-panel nav{display:flex; flex-direction:column; gap:26px; margin-top:48px;}
+  .mobile-panel nav a{font-family:var(--font-display); font-size:26px; font-weight:600; color:var(--maroon-900);}
+  .mobile-panel .btn{margin-top:36px; justify-content:center;}
+
+  /* ================= HERO ================= */
+  .hero{padding:76px 0 60px; overflow:hidden;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--rose-500); margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1.5px; background:var(--rose-500);}
+
+  .hero h1{
+    font-size:clamp(38px, 5vw, 58px);
+    line-height:1.06; letter-spacing:-0.01em; font-weight:700;
+  }
+  .hero h1 .accent{
+    color:var(--rose-500); font-style:italic; font-weight:600;
+  }
+  .hero p.lede{
+    margin-top:22px; font-size:17.5px; color:var(--ink-700); max-width:480px;
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:32px; flex-wrap:wrap;}
+
+  .trust-inline{
+    display:flex; gap:26px; margin-top:44px; flex-wrap:wrap;
+  }
+  .trust-inline .item{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; color:var(--maroon-800);}
+  .trust-inline .item svg{width:19px; height:19px; color:var(--rose-500);}
+
+  /* hero visual */
+  .hero-visual{position:relative; height:520px;}
+  .arch{
+    position:absolute; left:50%; top:8%; transform:translateX(-50%);
+    width:340px; height:460px;
+  }
+  .hero-visual .float-rose{position:absolute; top:-30px; right:-10px; width:120px; height:140px;}
+
+  .chip{
+    position:absolute; display:flex; align-items:center; gap:10px;
+    background:var(--pink-50); border-radius:18px; padding:12px 16px;
+    box-shadow:var(--shadow-card); border:1px solid var(--line);
+  }
+  .chip svg{width:24px; height:24px; color:var(--maroon-900); flex:none;}
+  .chip span{font-size:13px; font-weight:700; color:var(--maroon-900); white-space:nowrap;}
+  .chip.c1{top:6%; left:0;}
+  .chip.c2{top:0%; right:2%;}
+  .chip.c3{top:38%; left:-6%;}
+  .chip.c4{top:40%; right:-8%;}
+  .chip.c5{bottom:10%; left:6%;}
+  .chip.c6{bottom:4%; right:8%;}
+  .chip{animation:float 6s ease-in-out infinite;}
+  .chip.c2{animation-delay:.6s;} .chip.c3{animation-delay:1.2s;} .chip.c4{animation-delay:1.8s;}
+  .chip.c5{animation-delay:2.4s;} .chip.c6{animation-delay:3s;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @media (prefers-reduced-motion: reduce){.chip{animation:none;}}
+
+  /* ================= SECTION HEADERS ================= */
+  .sec-head{max-width:640px; margin:0 auto 48px; text-align:center;}
+  .sec-head .eyebrow{justify-content:center;}
+  .sec-head .eyebrow::before{display:none;}
+  .sec-head h2{font-size:clamp(30px,3.4vw,42px); line-height:1.15;}
+  .sec-head p{margin-top:14px; color:var(--ink-600); font-size:16px;}
+
+  section.produk{padding:100px 0 20px;}
+
+  /* ================= PRODUK GRID ================= */
+  .produk-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;
+  }
+  .produk-card{
+    background:var(--pink-50); border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:30px 26px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .produk-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-card); border-color:var(--rose-300);}
+  .produk-icon{
+    width:54px; height:54px; border-radius:16px; background:var(--pink-150);
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+  }
+  .produk-icon svg{width:27px; height:27px; color:var(--maroon-900);}
+  .produk-card h3{font-size:19px; margin-bottom:8px;}
+  .produk-card p{font-size:14.5px; color:var(--ink-600);}
+
+  /* ================= WHY / VALUES ================= */
+  section.kenapa{padding:110px 0;}
+  .kenapa-bg{
+    background:var(--maroon-900); border-radius:40px; padding:70px 50px; position:relative; overflow:hidden;
+  }
+  .kenapa-bg .sec-head h2, .kenapa-bg .sec-head p{color:var(--pink-100);}
+  .kenapa-bg .sec-head .eyebrow{color:var(--gold-300);}
+  .kenapa-bg .rose-motif{color:var(--pink-50); opacity:.06; position:absolute;}
+  .kenapa-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px; position:relative; z-index:1;
+  }
+  .value-card{
+    background:rgba(255,247,249,0.06); border:1px solid rgba(255,247,249,0.18);
+    border-radius:var(--radius-md); padding:28px 22px; backdrop-filter:blur(2px);
+  }
+  .value-card .v-icon{
+    width:48px; height:48px; border-radius:14px; background:rgba(255,247,249,0.12);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .value-card .v-icon svg{width:24px; height:24px; color:var(--gold-300);}
+  .value-card h3{color:var(--pink-50); font-size:17.5px; margin-bottom:8px;}
+  .value-card p{color:var(--pink-150); font-size:13.8px; line-height:1.6;}
+
+  /* ================= PROSES ================= */
+  section.proses{padding:110px 0;}
+  .proses-list{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;
+  }
+  .proses-list::before{
+    content:''; position:absolute; top:27px; left:12.5%; right:12.5%; height:1.5px;
+    background:repeating-linear-gradient(to right, var(--rose-400) 0 10px, transparent 10px 18px);
+  }
+  .proses-item{text-align:center; padding:0 18px; position:relative;}
+  .proses-num{
+    width:56px; height:56px; border-radius:50%; background:var(--pink-50); border:1.5px solid var(--maroon-900);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 22px; position:relative; z-index:1;
+    font-family:var(--font-display); font-weight:700; font-size:20px; color:var(--maroon-900);
+  }
+  .proses-item h3{font-size:17px; margin-bottom:8px;}
+  .proses-item p{font-size:13.8px; color:var(--ink-600);}
+
+  /* ================= QUOTE / TRUST BOX ================= */
+  section.quote-sec{padding:0 0 110px;}
+  .quote-box{
+    display:flex; align-items:center; gap:36px; background:var(--pink-50);
+    border:1.5px dashed var(--rose-400); border-radius:var(--radius-lg); padding:44px 48px;
+  }
+  .quote-box .spark{flex:none; width:34px; height:34px; color:var(--gold-400);}
+  .quote-box blockquote{margin:0; font-family:var(--font-display); font-size:22px; font-weight:500; color:var(--maroon-900); line-height:1.5;}
+  .quote-box blockquote .hi{color:var(--rose-500); font-style:italic; font-weight:600;}
+  .quote-box .hands{flex:none; width:64px; height:64px; color:var(--maroon-900);}
+
+  /* ================= CTA / KONTAK ================= */
+  section.kontak{padding:0 0 120px;}
+  .kontak-box{
+    background:linear-gradient(135deg, var(--maroon-900), var(--maroon-700));
+    border-radius:40px; padding:70px 60px; display:grid; grid-template-columns:1.1fr .9fr; gap:40px;
+    position:relative; overflow:hidden; align-items:center;
+  }
+  .kontak-box .rose-motif{position:absolute; right:-40px; bottom:-40px; width:260px; height:300px; color:var(--pink-50); opacity:.08;}
+  .kontak-box h2{color:var(--pink-50); font-size:clamp(28px,3.2vw,38px); line-height:1.18; position:relative; z-index:1;}
+  .kontak-box p.lede{color:var(--pink-150); margin-top:16px; font-size:15.5px; max-width:440px; position:relative; z-index:1;}
+  .kontak-ctas{display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; position:relative; z-index:1;}
+  .kontak-box .btn-primary{background:var(--pink-50); color:var(--maroon-900); box-shadow:none;}
+  .kontak-box .btn-primary:hover{background:var(--gold-300);}
+  .kontak-box .btn-ghost{border-color:var(--pink-150); color:var(--pink-50);}
+  .kontak-box .btn-ghost:hover{background:var(--pink-50); color:var(--maroon-900);}
+
+  .kontak-info{position:relative; z-index:1;}
+  .info-row{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid rgba(255,247,249,0.18);}
+  .info-row:first-child{padding-top:0;}
+  .info-row svg{width:20px; height:20px; color:var(--gold-300); flex:none; margin-top:2px;}
+  .info-row .lbl{font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--rose-300); margin-bottom:3px;}
+  .info-row .val{font-size:14.5px; color:var(--pink-50); font-weight:600;}
+
+  /* ================= FOOTER ================= */
+  footer{background:var(--pink-50); border-top:1px solid var(--line); padding:0 0 0;}
+  .foot-badges{
+    display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap;
+    padding:30px 0; border-bottom:1px solid var(--line);
+  }
+  .foot-badges .b-item{
+    display:flex; align-items:center; gap:9px; padding:6px 26px; font-size:14px; font-weight:700; color:var(--maroon-800);
+    border-right:1px solid var(--line);
+  }
+  .foot-badges .b-item:last-child{border-right:none;}
+  .foot-badges .b-item svg{width:18px; height:18px; color:var(--rose-500);}
+  .foot-badges .tagline{
+    font-family:var(--font-display); font-style:italic; font-size:15px; color:var(--maroon-900);
+    padding:6px 26px; display:flex; align-items:center; gap:8px;
+  }
+
+  .foot-main{padding:56px 0 34px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;}
+  .foot-brand .brand{margin-bottom:16px;}
+  .foot-brand p{font-size:13.8px; color:var(--ink-600); max-width:320px;}
+  .foot-col h4{font-family:var(--font-body); font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--maroon-800); margin-bottom:16px;}
+  .foot-col ul li{margin-bottom:11px;}
+  .foot-col a{font-size:14px; color:var(--ink-600); transition:color .2s;}
+  .foot-col a:hover{color:var(--rose-500);}
+
+  .foot-bottom{
+    border-top:1px solid var(--line); padding:22px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  }
+  .foot-bottom p{font-size:12.5px; color:var(--ink-600);}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:980px){
+    nav.main-links, header .btn-primary.desktop-only{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:420px; margin-top:20px;}
+    .produk-grid{grid-template-columns:repeat(2,1fr);}
+    .kenapa-grid{grid-template-columns:repeat(2,1fr);}
+    .proses-list{grid-template-columns:repeat(2,1fr); row-gap:40px;}
+    .proses-list::before{display:none;}
+    .kontak-box{grid-template-columns:1fr;}
+    .quote-box{flex-direction:column; text-align:center;}
+    .foot-main{grid-template-columns:1fr 1fr;}
+    .foot-brand{grid-column:1 / -1;}
+  }
+  @media (max-width:620px){
+    .container{padding:0 20px;}
+    .produk-grid{grid-template-columns:1fr;}
+    .kenapa-grid{grid-template-columns:1fr;}
+    .proses-list{grid-template-columns:1fr;}
+    .kenapa-bg{padding:44px 24px; border-radius:28px;}
+    .kontak-box{padding:44px 26px; border-radius:28px;}
+    .quote-box{padding:32px 26px;}
+    .foot-main{grid-template-columns:1fr; padding:44px 0 24px;}
+    .foot-badges{flex-direction:column; gap:4px; padding:22px 0;}
+    .foot-badges .b-item, .foot-badges .tagline{border-right:none; padding:8px 0;}
+    .hero{padding:44px 0 40px;}
+    .chip span{display:none;}
+    .chip{padding:12px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SYMBOL DEFS (shared icons, invisible) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+
+  <symbol id="ic-rose" viewBox="0 0 100 130">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="41" y="4" width="18" height="18" transform="rotate(45 50 13)"/>
+      <g stroke-width="2">
+        <path d="M50 78 C36 64 30 46 50 22 C70 46 64 64 50 78 Z"/>
+        <path d="M50 78 C36 64 30 46 50 22 C70 46 64 64 50 78 Z" transform="rotate(72 50 50)"/>
+        <path d="M50 78 C36 64 30 46 50 22 C70 46 64 64 50 78 Z" transform="rotate(144 50 50)"/>
+        <path d="M50 78 C36 64 30 46 50 22 C70 46 64 64 50 78 Z" transform="rotate(216 50 50)"/>
+        <path d="M50 78 C36 64 30 46 50 22 C70 46 64 64 50 78 Z" transform="rotate(288 50 50)"/>
+      </g>
+      <circle cx="50" cy="60" r="6"/>
+      <path d="M50 90 L50 126"/>
+      <path d="M50 104 C40 104 34 110 30 118"/>
+      <path d="M50 112 C60 112 66 118 70 124"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-phone" viewBox="0 0 24 24">
+    <rect x="7" y="2" width="10" height="20" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <line x1="10.6" y1="18.4" x2="13.4" y2="18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-laptop" viewBox="0 0 24 24">
+    <rect x="4.5" y="4" width="15" height="10.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M2.5 18.5 L21.5 18.5 L19.5 15.6 L4.5 15.6 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="ic-motor" viewBox="0 0 24 24">
+    <circle cx="6" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="18.5" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M6 18 L10 12 L14 12 L18.5 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 12 L9 8.5 L13.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 12 L16 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-brick" viewBox="0 0 24 24">
+    <path d="M12 2.5 L20.5 7 L20.5 17 L12 21.5 L3.5 17 L3.5 7 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M12 12 L12 21.5 M12 12 L3.5 7 M12 12 L20.5 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-truck" viewBox="0 0 24 24">
+    <rect x="1.5" y="9" width="12" height="7.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M13.5 11 H18 L21.5 14.3 V16.5 H13.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="6" cy="18" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="17.2" cy="18" r="1.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+
+  <symbol id="ic-briefcase" viewBox="0 0 24 24">
+    <rect x="2.5" y="7.5" width="19" height="12.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M8.5 7.5 V5.3 C8.5 4.4 9.2 3.7 10.1 3.7 H13.9 C14.8 3.7 15.5 4.4 15.5 5.3 V7.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <line x1="2.5" y1="13.2" x2="21.5" y2="13.2" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+
+  <symbol id="ic-shield" viewBox="0 0 24 24">
+    <path d="M12 2.5 L20 5.6 V11.4 C20 16.3 16.6 20 12 21.7 C7.4 20 4 16.3 4 11.4 V5.6 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M8.3 12.2 L11 15 L16 9.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="ic-handshake" viewBox="0 0 24 24">
+    <path d="M2.5 12.5 L6.5 9 L10 12 L8 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21.5 12.5 L17.5 9 L14 12 L16 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8 14.3 L10.6 17 C11.3 17.7 12.5 17.7 13.2 17 L16 14.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 12 L12 14 L14 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="ic-eye" viewBox="0 0 24 24">
+    <path d="M2 12 C4.5 7 8 4.7 12 4.7 C16 4.7 19.5 7 22 12 C19.5 17 16 19.3 12 19.3 C8 19.3 4.5 17 2 12 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+
+  <symbol id="ic-leaf" viewBox="0 0 24 24">
+    <path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M4 20 C9 15 13 11 18 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-spark" viewBox="0 0 24 24">
+    <path d="M12 2 C12.5 8 15.5 11 22 11.5 C15.5 12 12.5 15 12 21 C11.5 15 8.5 12 2 11.5 C8.5 11 11.5 8 12 2 Z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="ic-hands-heart" viewBox="0 0 24 24">
+    <path d="M12 8.6 C10.9 6.6 8 6.5 7 8.8 C6.2 10.7 8 12.4 12 15.6 C16 12.4 17.8 10.7 17 8.8 C16 6.5 13.1 6.6 12 8.6 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M2.5 16.5 C4.5 20 8 21.5 12 21.5 C16 21.5 19.5 20 21.5 16.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M2.5 16.5 C3.3 15 4.6 14.2 6 14.2 C6 14.2 7.5 14.2 7.5 15.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M21.5 16.5 C20.7 15 19.4 14.2 18 14.2 C18 14.2 16.5 14.2 16.5 15.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-whatsapp" viewBox="0 0 24 24">
+    <path d="M12 2.5c-5.3 0-9.5 4.2-9.5 9.5 0 1.7.4 3.2 1.2 4.6L2.5 21.5l5.1-1.3c1.3.7 2.8 1.1 4.4 1.1 5.3 0 9.5-4.2 9.5-9.5S17.3 2.5 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M8.7 7.7c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .6.5.2.5.7 1.7.7 1.9.1.1.1.3 0 .4-.1.2-.1.3-.3.5-.1.2-.3.3-.4.5-.1.1-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.7 1.7.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.6.7 1.8.9.2.1.4.2.4.3.1.4.1.9-.1 1.4-.3.5-1.4 1.1-2 1.1-.5.1-1.1.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.5Z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="ic-pin" viewBox="0 0 24 24">
+    <path d="M12 21.5 C12 21.5 5 14.7 5 9.5 C5 5.6 8.1 2.5 12 2.5 C15.9 2.5 19 5.6 19 9.5 C19 14.7 12 21.5 12 21.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </symbol>
+
+  <symbol id="ic-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M12 7 V12.3 L15.6 14.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="arch-shape" viewBox="0 0 340 460">
+    <path d="M14 460 L14 230 C14 120 80 20 170 14 C260 20 326 120 326 230 L326 460 Z"/>
+  </symbol>
+
+</defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="container nav-wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 130"><use href="#ic-rose" fill="var(--maroon-900)"/></svg>
+      <div class="brand-text">
+        <span class="kop">Koperasi</span>
+        <span class="name">Mitra Inaya Athilah</span>
+        <span class="tag">Syariah sesuai syari</span>
+      </div>
+    </div>
+    <nav class="main-links">
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk Pembiayaan</a>
+      <a href="#kenapa">Kenapa Kami</a>
+      <a href="#proses">Cara Pengajuan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a href="#kontak" class="btn btn-primary btn-sm desktop-only" style="display:inline-flex">Ajukan Sekarang</a>
+    <button class="burger" aria-label="Buka menu" onclick="document.getElementById('mobilePanel').classList.add('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MOBILE PANEL ============ -->
+<div class="mobile-panel" id="mobilePanel">
+  <div class="top">
+    <div class="brand">
+      <svg class="brand-mark" style="width:36px;height:40px" viewBox="0 0 100 130"><use href="#ic-rose" fill="var(--maroon-900)"/></svg>
+      <span class="brand-text name" style="font-size:16px;">Mitra Inaya Athilah</span>
+    </div>
+    <button class="burger" aria-label="Tutup menu" onclick="document.getElementById('mobilePanel').classList.remove('open')">
+      <svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 5 L19 19 M19 5 L5 19" stroke="var(--maroon-900)" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav>
+    <a href="#beranda" onclick="closeMobile()">Beranda</a>
+    <a href="#produk" onclick="closeMobile()">Produk Pembiayaan</a>
+    <a href="#kenapa" onclick="closeMobile()">Kenapa Kami</a>
+    <a href="#proses" onclick="closeMobile()">Cara Pengajuan</a>
+    <a href="#kontak" onclick="closeMobile()">Kontak</a>
+  </nav>
+  <a href="#kontak" class="btn btn-primary" onclick="closeMobile()">Ajukan Sekarang</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="beranda">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal in-view">
+      <span class="eyebrow">Koperasi Simpan Pinjam Syariah</span>
+      <h1>Butuh Pembiayaan<br><span class="accent">Secara Syariah?</span></h1>
+      <p class="lede">Koperasi Mitra Inaya Athilah hadir sebagai solusi pembiayaan berbasis akad syariah — transparan, amanah, dan bebas riba, untuk berbagai kebutuhan Anda dan keluarga.</p>
+      <div class="hero-ctas">
+        <a href="#kontak" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#ic-whatsapp" fill="none" stroke="currentColor"/></svg>Konsultasi via WhatsApp</a>
+        <a href="#produk" class="btn btn-ghost">Lihat Produk Pembiayaan</a>
+      </div>
+      <div class="trust-inline">
+        <span class="item"><svg viewBox="0 0 24 24"><use href="#ic-shield" fill="none" stroke="currentColor"/></svg>Sesuai Syariah</span>
+        <span class="item"><svg viewBox="0 0 24 24"><use href="#ic-handshake" fill="none" stroke="currentColor"/></svg>Amanah</span>
+        <span class="item"><svg viewBox="0 0 24 24"><use href="#ic-eye" fill="none" stroke="currentColor"/></svg>Transparan</span>
+        <span class="item"><svg viewBox="0 0 24 24"><use href="#ic-leaf" fill="none" stroke="currentColor"/></svg>Berkah</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal reveal-delay-2 in-view">
+      <svg class="arch" viewBox="0 0 340 460">
+        <defs>
+          <linearGradient id="archGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--rose-300)"/>
+            <stop offset="100%" stop-color="var(--pink-150)"/>
+          </linearGradient>
+        </defs>
+        <use href="#arch-shape" fill="url(#archGrad)" opacity="0.55"/>
+      </svg>
+      <svg class="float-rose" viewBox="0 0 100 130"><use href="#ic-rose" fill="var(--maroon-900)" opacity="0.5"/></svg>
+
+      <div class="chip c1"><svg><use href="#ic-phone" fill="none" stroke="currentColor"/></svg><span>HP</span></div>
+      <div class="chip c2"><svg><use href="#ic-laptop" fill="none" stroke="currentColor"/></svg><span>Laptop</span></div>
+      <div class="chip c3"><svg><use href="#ic-motor" fill="none" stroke="currentColor"/></svg><span>Motor</span></div>
+      <div class="chip c4"><svg><use href="#ic-brick" fill="none" stroke="currentColor"/></svg><span>Bahan Bangunan</span></div>
+      <div class="chip c5"><svg><use href="#ic-truck" fill="none" stroke="currentColor"/></svg><span>Kendaraan Operasional</span></div>
+      <div class="chip c6"><svg><use href="#ic-briefcase" fill="none" stroke="currentColor"/></svg><span>Modal Usaha</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUK PEMBIAYAAN ============ -->
+<section class="produk" id="produk">
+  <div class="container">
+    <div class="sec-head reveal in-view">
+      <span class="eyebrow">Pembiayaan untuk Berbagai Kebutuhan</span>
+      <h2>Satu koperasi, banyak solusi</h2>
+      <p>Setiap produk pembiayaan menggunakan akad syariah yang jelas sejak awal — tanpa bunga, tanpa jebakan biaya tersembunyi.</p>
+    </div>
+
+    <div class="produk-grid">
+      <div class="produk-card reveal in-view">
+        <div class="produk-icon"><svg width="27" height="27" viewBox="0 0 24 24"><use href="#ic-phone" fill="none" stroke="currentColor"/></svg></div>
+        <h3>HP</h3>
+        <p>Ganti atau upgrade ponsel tanpa bunga, dengan cicilan yang disesuaikan kemampuan Anda.</p>
+      </div>
+      <div class="produk-card reveal reveal-delay-1 in-view">
+        <div class="produk-icon"><svg width="27" height="27" viewBox="0 0 24 24"><use href="#ic-laptop" fill="none" stroke="currentColor"/></svg></div>
+        <h3>Laptop</h3>
+        <p>Untuk kerja, sekolah, atau usaha — miliki laptop baru dengan pembiayaan yang lebih terjangkau.</p>
+      </div>
+      <div class="produk-card reveal reveal-delay-2 in-view">
+        <div class="produk-icon"><svg width="27" height="27" viewBox="0 0 24 24"><use href="#ic-motor" fill="none" stroke="currentColor"/></svg></div>
+        <h3>Motor</h3>
+        <p>Kendaraan pribadi untuk mobilitas harian yang lebih lancar, dengan akad yang transparan.</p>
+      </div>
+      <div class="produk-card reveal in-view">
+        <div class="produk-icon"><svg width="27" height="27" viewBox="0 0 24 24"><use href="#ic-brick" fill="none" stroke="currentColor"/></svg></div>
+        <h3>Bahan Bangunan</h3>
+        <p>Renovasi atau bangun rumah lebih mudah dengan pembiayaan material yang fleksibel.</p>
+      </div>
+      <div class="produk-card reveal reveal-delay-1 in-view">
+        <div class="produk-icon"><svg width="27" height="27" viewBox="0 0 24 24"><use href="#ic-truck" fill="none" stroke="currentColor"/></svg></div>
+        <h3>Kendaraan Operasional</h3>
+        <p>Dukung kelancaran usaha Anda dengan pembiayaan kendaraan niaga yang andal.</p>
+      </div>
+      <div class="produk-card reveal reveal-delay-2 in-view">
+        <div class="produk-icon"><svg width="27" height="27" viewBox="0 0 24 24"><use href="#ic-briefcase" fill="none" stroke="currentColor"/></svg></div>
+        <h3>Modal Usaha</h3>
+        <p>Tambahan modal untuk mengembangkan bisnis Anda secara halal dan berkah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KENAPA MEMILIH KAMI ============ -->
+<section class="kenapa" id="kenapa">
+  <div class="container">
+    <div class="kenapa-bg reveal in-view">
+      <svg class="rose-motif" viewBox="0 0 100 130" style="width:280px;height:340px;top:-60px;left:-60px;"><use href="#ic-rose" fill="currentColor"/></svg>
+      <svg class="rose-motif" viewBox="0 0 100 130" style="width:220px;height:270px;bottom:-50px;right:-40px;"><use href="#ic-rose" fill="currentColor"/></svg>
+
+      <div class="sec-head">
+        <span class="eyebrow">Kenapa Memilih Kami</span>
+        <h2>Prinsip yang kami pegang teguh</h2>
+        <p>Empat nilai ini bukan sekadar slogan — melainkan dasar dari setiap akad dan layanan yang kami berikan.</p>
+      </div>
+
+      <div class="kenapa-grid">
+        <div class="value-card reveal in-view">
+          <div class="v-icon"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#ic-shield" fill="none" stroke="currentColor"/></svg></div>
+          <h3>Sesuai Syariah</h3>
+          <p>Setiap akad mengikuti prinsip syariah yang sah, diawasi dengan cermat, dan bebas dari unsur riba.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-1 in-view">
+          <div class="v-icon"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#ic-handshake" fill="none" stroke="currentColor"/></svg></div>
+          <h3>Amanah</h3>
+          <p>Kami menjaga kepercayaan Anda sebagai tanggung jawab utama, bukan sekadar janji di awal.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-2 in-view">
+          <div class="v-icon"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#ic-eye" fill="none" stroke="currentColor"/></svg></div>
+          <h3>Transparan</h3>
+          <p>Semua biaya dan ketentuan pembiayaan dijelaskan sejak awal, tanpa ada yang disembunyikan.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-3 in-view">
+          <div class="v-icon"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#ic-leaf" fill="none" stroke="currentColor"/></svg></div>
+          <h3>Berkah</h3>
+          <p>Pembiayaan yang halal, insyaAllah membawa ketenangan dan keberkahan bagi Anda dan keluarga.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARA PENGAJUAN ============ -->
+<section class="proses" id="proses">
+  <div class="container">
+    <div class="sec-head reveal in-view">
+      <span class="eyebrow">Cara Pengajuan</span>
+      <h2>Empat langkah menuju pembiayaan Anda</h2>
+      <p>Prosesnya singkat dan jelas — Anda tahu persis di tahap mana pengajuan Anda berada.</p>
+    </div>
+    <div class="proses-list">
+      <div class="proses-item reveal in-view">
+        <div class="proses-num">1</div>
+        <h3>Ajukan</h3>
+        <p>Isi formulir pengajuan atau hubungi kami langsung melalui WhatsApp.</p>
+      </div>
+      <div class="proses-item reveal reveal-delay-1 in-view">
+        <div class="proses-num">2</div>
+        <h3>Verifikasi</h3>
+        <p>Tim kami memverifikasi data dan kebutuhan pembiayaan Anda.</p>
+      </div>
+      <div class="proses-item reveal reveal-delay-2 in-view">
+        <div class="proses-num">3</div>
+        <h3>Akad</h3>
+        <p>Penandatanganan akad syariah yang transparan, jelas sejak awal.</p>
+      </div>
+      <div class="proses-item reveal reveal-delay-3 in-view">
+        <div class="proses-num">4</div>
+        <h3>Pencairan</h3>
+        <p>Dana atau barang yang Anda butuhkan siap digunakan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE / TRUST BOX ============ -->
+<section class="quote-sec">
+  <div class="container">
+    <div class="quote-box reveal in-view">
+      <svg class="spark" viewBox="0 0 24 24"><use href="#ic-spark" fill="currentColor"/></svg>
+      <blockquote>Dengan akad syariah yang transparan, <span class="hi">insyaAllah lebih tenang, amanah,</span> dan penuh keberkahan.</blockquote>
+      <svg class="hands" viewBox="0 0 24 24"><use href="#ic-hands-heart" fill="none" stroke="currentColor"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAK ============ -->
+<section class="kontak" id="kontak">
+  <div class="container">
+    <div class="kontak-box reveal in-view">
+      <svg class="rose-motif" viewBox="0 0 100 130"><use href="#ic-rose" fill="currentColor"/></svg>
+      <div>
+        <h2>Siap mengajukan pembiayaan syariah bersama kami?</h2>
+        <p class="lede">Tim Koperasi Mitra Inaya Athilah siap membantu menjelaskan produk, simulasi, dan proses akad — tanpa biaya konsultasi.</p>
+        <div class="kontak-ctas">
+          <!-- Ganti nomor WhatsApp di bawah ini dengan nomor resmi koperasi -->
+          <a href="https://wa.me/62812xxxxxxx" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#ic-whatsapp" fill="none" stroke="currentColor"/></svg>Chat via WhatsApp</a>
+          <a href="#produk" class="btn btn-ghost">Lihat Produk</a>
+        </div>
+      </div>
+      <div class="kontak-info">
+        <div class="info-row">
+          <svg><use href="#ic-pin" fill="none" stroke="currentColor"/></svg>
+          <div><span class="lbl">Kantor</span><span class="val">Lengkapi alamat kantor koperasi Anda di sini</span></div>
+        </div>
+        <div class="info-row">
+          <svg><use href="#ic-whatsapp" fill="none" stroke="currentColor"/></svg>
+          <div><span class="lbl">WhatsApp</span><span class="val">Lengkapi nomor WhatsApp resmi koperasi</span></div>
+        </div>
+        <div class="info-row">
+          <svg><use href="#ic-clock" fill="none" stroke="currentColor"/></svg>
+          <div><span class="lbl">Jam Layanan</span><span class="val">Senin – Sabtu, 08.00 – 17.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container foot-badges">
+    <span class="b-item"><svg viewBox="0 0 24 24"><use href="#ic-shield" fill="none" stroke="currentColor"/></svg>Sesuai Syariah</span>
+    <span class="b-item"><svg viewBox="0 0 24 24"><use href="#ic-handshake" fill="none" stroke="currentColor"/></svg>Amanah</span>
+    <span class="b-item"><svg viewBox="0 0 24 24"><use href="#ic-eye" fill="none" stroke="currentColor"/></svg>Transparan</span>
+    <span class="b-item"><svg viewBox="0 0 24 24"><use href="#ic-leaf" fill="none" stroke="currentColor"/></svg>Berkah</span>
+    <span class="tagline">Bersama Membangun Kebaikan <svg width="16" height="16" viewBox="0 0 24 24"><use href="#ic-hands-heart" fill="none" stroke="var(--rose-500)"/></svg></span>
+  </div>
+
+  <div class="container foot-main">
+    <div class="foot-brand">
+      <div class="brand">
+        <svg class="brand-mark" style="width:38px;height:44px" viewBox="0 0 100 130"><use href="#ic-rose" fill="var(--maroon-900)"/></svg>
+        <div class="brand-text">
+          <span class="kop">Koperasi</span>
+          <span class="name" style="font-size:18px;">Mitra Inaya Athilah</span>
+        </div>
+      </div>
+      <p>Koperasi simpan pinjam syariah yang menyediakan pembiayaan halal, transparan, dan amanah untuk kebutuhan sehari-hari hingga modal usaha.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#produk">Produk Pembiayaan</a></li>
+        <li><a href="#kenapa">Kenapa Kami</a></li>
+        <li><a href="#proses">Cara Pengajuan</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Produk</h4>
+      <ul>
+        <li><a href="#produk">HP &amp; Laptop</a></li>
+        <li><a href="#produk">Motor &amp; Kendaraan</a></li>
+        <li><a href="#produk">Bahan Bangunan</a></li>
+        <li><a href="#produk">Modal Usaha</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container foot-bottom">
+    <p>© 2026 Koperasi Mitra Inaya Athilah. Semua hak dilindungi.</p>
+    <p>Syariah sesuai syari.</p>
+  </div>
+</footer>
+
+<script>
+  function closeMobile(){document.getElementById('mobilePanel').classList.remove('open');}
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>{
+    el.classList.remove('in-view');
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
